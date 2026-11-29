@@ -1,1 +1,127 @@
 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SparPilot – Preisvergleich</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6f4;
+      margin: 0;
+      color: #20342b;
+    }
+    header {
+      background: #176345;
+      color: white;
+      padding: 24px;
+      text-align: center;
+    }
+    main {
+      max-width: 650px;
+      margin: auto;
+      padding: 16px;
+    }
+    input, select {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-sizing: border-box;
+      font-size: 16px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px #0001;
+    }
+    .price {
+      color: #176345;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .note {
+      font-size: 13px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🛒 SparPilot</h1>
+  <p>Dein smarter Einkaufsvergleich</p>
+</header>
+
+<main>
+  <input id="search" placeholder="Produkt suchen ...">
+
+  <select id="shop">
+    <option value="">Alle Händler</option>
+    <option value="Lidl">Lidl</option>
+    <option value="Aldi Süd">Aldi Süd</option>
+  </select>
+
+  <div id="results"></div>
+</main>
+
+<script>
+const angebote = [
+  {name:"Nutella 450 g",shop:"Lidl",price:1.99,info:"Lidl Plus erforderlich"},
+  {name:"Nutella 450 g",shop:"Aldi Süd",price:1.99,info:"Testeintrag – bitte prüfen"},
+  {name:"Bayernkrone Butter 250 g",shop:"Lidl",price:0.99,info:"Ohne Coupon"},
+  {name:"Gustavo Gusto Pizza",shop:"Lidl",price:2.99,info:"Lidl Plus erforderlich"},
+  {name:"Volvic Naturelle 1,5 l",shop:"Lidl",price:0.79,info:"Lidl Plus erforderlich"},
+  {name:"Müller Froop 150 g",shop:"Aldi Süd",price:0.39,info:"Ohne Coupon"},
+  {name:"Toblerone 100 g",shop:"Aldi Süd",price:1.49,info:"Ohne Coupon"},
+  {name:"Jacobs Krönung 500 g",shop:"Aldi Süd",price:9.99,info:"Dauerpreis"}
+];
+
+const search = document.getElementById("search");
+const shop = document.getElementById("shop");
+const results = document.getElementById("results");
+
+function render() {
+  const term = search.value.toLowerCase();
+  const filtered = angebote.filter(a =>
+    a.name.toLowerCase().includes(term) &&
+    (!shop.value || a.shop === shop.value)
+  );
+
+  results.innerHTML = "";
+
+  filtered.forEach(a => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = a.name;
+
+    const merchant = document.createElement("p");
+    merchant.textContent = a.shop;
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = a.price.toFixed(2).replace(".", ",") + " €";
+
+    const info = document.createElement("p");
+    info.className = "note";
+    info.textContent = a.info;
+
+    card.append(title, merchant, price, info);
+    results.appendChild(card);
+  });
+}
+
+search.addEventListener("input", render);
+shop.addEventListener("change", render);
+render();
+</script>
+
+</body>
+</html>
+
