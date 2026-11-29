@@ -4,281 +4,352 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SparPilot 0.3</title>
+<title>SparPilot 0.6</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f6f4;color:#20382c;
+body{margin:0;background:#f4f7f5;color:#193b2b;
 font-family:Arial,sans-serif}
-header{background:#176345;color:white;padding:22px 18px}
-.wrap{max-width:760px;margin:auto;padding:16px}
-header .wrap{padding:0}
-h1{margin:0;font-size:27px}
-header p{margin:6px 0 0;opacity:.85}
-h2{font-size:19px}
-input,select,button{font:inherit}
-input,select{width:100%;padding:13px;border:1px solid #d5dfd8;
-border-radius:11px;background:white}
-.search{margin:15px 0}
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tabs{display:flex;gap:8px;margin:17px 0}
-button{border:0;border-radius:10px;padding:11px 14px;
-cursor:pointer;background:#e4ede7;color:#176345;font-weight:bold}
+header{background:#176345;color:white;padding:22px}
+header h1{margin:0}
+header p{margin:5px 0}
+main{max-width:800px;margin:auto;padding:16px}
+button,input,select{font:inherit}
+button{border:0;border-radius:10px;padding:11px;
+background:#e2eee6;color:#176345;font-weight:bold}
 button.active,button.primary{background:#176345;color:white}
-.tabs button{flex:1}
-.notice{background:#fff1d9;border-radius:12px;padding:13px;
-font-size:13px;line-height:1.5;margin:14px 0}
-.card{background:white;border-radius:15px;padding:16px;
-margin:12px 0;box-shadow:0 2px 8px #0000000a}
-.top{display:flex;justify-content:space-between;gap:10px}
-.name{font-weight:bold;font-size:17px}
-.muted{color:#738177;font-size:13px}
-.price{font-size:22px;font-weight:bold;color:#176345}
-.offer{padding:11px 0;border-top:1px solid #edf0ed;
-display:flex;justify-content:space-between;gap:10px}
-.offer:first-child{border-top:0}
-.pill{display:inline-block;background:#e4f2e9;
-border-radius:6px;padding:5px 8px;font-size:12px;margin-top:5px}
-.plus{background:#fff0d3;color:#875800}
-.best{color:#176345;font-weight:bold}
+input,select{padding:12px;border:1px solid #d4dfd8;
+border-radius:10px;background:white;width:100%}
+nav{display:flex;gap:7px;margin:15px 0}
+nav button{flex:1;font-size:13px}
+.filters{display:grid;grid-template-columns:1fr 1fr;
+gap:9px;margin:10px 0}
+.card{background:white;border-radius:14px;padding:16px;
+margin:12px 0;box-shadow:0 2px 8px #0001}
 .row{display:flex;justify-content:space-between;
-align-items:center;gap:10px}
-.small{font-size:12px;color:#718076;line-height:1.5}
-.empty{text-align:center;padding:35px;color:#718076}
+align-items:center;gap:12px}
+.name{font-weight:bold;font-size:17px}
+.price{font-weight:bold;font-size:21px;color:#176345}
+.small{font-size:12px;color:#66776d;line-height:1.6}
+.offer{border-top:1px solid #edf0ed;padding:12px 0}
+.tag{display:inline-block;background:#e8f2eb;
+border-radius:6px;padding:5px 8px;font-size:12px;
+margin:5px 4px 0 0}
+.coupon{background:#fff0d4;color:#8b5a00}
+.warning{background:#fff0d4;padding:13px;
+border-radius:12px;font-size:13px;line-height:1.5}
+.qty{width:75px}
+.hidden{display:none}
+.total{font-size:22px;font-weight:bold}
+h2{font-size:19px}
 </style>
 </head>
 <body>
-<header><div class="wrap">
+<header>
 <h1>🛒 SparPilot</h1>
-<p>Finde Angebote. Vergleiche Preise. Spare Geld.</p>
-</div></header>
-
-<main class="wrap">
-<div class="notice">
-<b>Demo – KW 48/2026</b><br>
-Historische, abgelaufene Angebote aus Prospektfotos.
-Angaben sind noch nicht vollständig verifiziert.
+<p>Finde Angebote. Vergleiche Preise.</p>
+</header>
+<main>
+<div class="warning">
+<b>Testversion 0.6</b><br>
+Historische Prospektdaten aus November 2026.
+Alle Aktionen sind abgelaufen. Angaben ungeprüft.
+Keine aktuellen Kaufempfehlungen.
 </div>
 
-<div class="tabs">
-<button id="tabOffers" class="active"
-onclick="setTab('offers')">🔎 Angebote</button>
-<button id="tabList"
-onclick="setTab('list')">🛒 Einkaufsliste</button>
-</div>
+<nav>
+<button id="b1" class="active"
+onclick="tab('angebote')">Angebote</button>
+<button id="b2" onclick="tab('liste')">Einkaufsliste</button>
+<button id="b3" onclick="tab('vergleich')">Vergleich</button>
+</nav>
 
-<section id="offerView">
-<input class="search" id="search"
-placeholder="Was möchtest du kaufen?"
+<section id="angebote">
+<input id="search" placeholder="Produkt suchen ..."
 oninput="render()">
-
 <div class="filters">
+<select id="category" onchange="render()">
+<option value="">Alle Kategorien</option>
+<option>Lebensmittel</option>
+<option>Getränke</option>
+<option>Süßigkeiten</option>
+<option>Fleisch</option>
+</select>
 <select id="shop" onchange="render()">
 <option value="">Alle Händler</option>
 <option>Lidl</option>
 <option>Aldi Süd</option>
 </select>
+</div>
 <select id="sort" onchange="render()">
 <option value="name">Name A–Z</option>
-<option value="price">Günstigster Preis</option>
+<option value="price">Preis aufsteigend</option>
+<option value="base">Grundpreis aufsteigend</option>
 </select>
-</div>
-
-<p class="muted" id="counter"></p>
+<p class="small" id="counter"></p>
 <div id="products"></div>
 </section>
 
-<section id="listView" hidden>
+<section id="liste" class="hidden">
 <h2>Meine Einkaufsliste</h2>
-<p class="muted">
-Deine Auswahl wird auf diesem Gerät gespeichert.
+<div id="list"></div>
+</section>
+
+<section id="vergleich" class="hidden">
+<h2>Händlervergleich</h2>
+<p class="small">
+Vergleich der vorgemerkten Produkte.
+Nur erfasste Angebote werden berücksichtigt.
 </p>
-<div id="shoppingList"></div>
+<div id="comparison"></div>
 </section>
 </main>
 
 <script>
-const data=[
-["Nutella","Ferrero","Lidl",1.99,450,"g","Lidl Plus","nutella","23.–25.11.","Max. 3 Stück"],
-["Bayernkrone Butter","Bayernkrone","Lidl",.99,250,"g","","butter","23.–28.11.",""],
-["Gustavo Gusto Pizza","Gustavo Gusto","Lidl",3.33,0,"g","","pizza","23.–28.11.","410–475 g"],
-["Gustavo Gusto Pizza","Gustavo Gusto","Lidl",2.99,0,"g","Lidl Plus","pizza","23.–28.11.","410–475 g"],
-["Volvic Naturelle","Volvic","Lidl",.79,1500,"ml","Lidl Plus","volvic","23.–28.11.","zzgl. Pfand"],
-["Meßmer Weihnachtstee","Meßmer","Lidl",1.49,0,"g","","tee","23.–28.11.","20 Beutel"],
-["Arizona Iced Tea XXL","Arizona","Lidl",1.39,1750,"ml","","arizona","23.–28.11.",""],
-["Coca-Cola / Fanta / Sprite","Verschiedene","Lidl",1.19,1250,"ml","","softdrink","23.–28.11.","zzgl. Pfand"],
-["Corona Extra","Corona","Lidl",5.49,0,"ml","","corona","23.–28.11.","6er-Pack"],
-["Funny-frisch Chipsfrisch XXL","Funny-frisch","Lidl",1.79,0,"g","","chips","23.–28.11.",""],
-["Jacobs Krönung","Jacobs","Aldi Süd",9.99,500,"g","Dauerpreis","jacobs","23.–28.11.",""],
-["Barissimo Unser Bester","Barissimo","Aldi Süd",5.99,500,"g","Dauerpreis","barissimo","23.–28.11.","2 × 250 g"],
-["Nackensteak","Meine Metzgerei","Aldi Süd",3.79,500,"g","","nacken","23.–28.11.",""],
-["Bauchscheiben","Meine Metzgerei","Aldi Süd",4.19,600,"g","","bauch","23.–28.11.",""],
-["Puten-Schnitzel","Meine Metzgerei","Aldi Süd",5.49,400,"g","","pute","23.–28.11.",""],
-["Müller Froop","Müller","Aldi Süd",.39,150,"g","","froop","27.–28.11.",""],
-["Ferrero Milchschnitte","Ferrero","Aldi Süd",1.39,140,"g","","milchschnitte","27.–28.11.","5 Stück"],
-["Schwartau Samt","Schwartau","Aldi Süd",1.99,270,"g","","samt","27.–28.11.",""],
-["Dr. Oetker Löffelglück","Dr. Oetker","Aldi Süd",1.99,500,"g","","loeffel","27.–28.11.","4 × 125 g"],
-["Toblerone","Toblerone","Aldi Süd",1.49,100,"g","","toblerone","27.–28.11.",""]
-].map((r,i)=>({
-id:i,name:r[0],brand:r[1],shop:r[2],
+const raw=[
+["Nutella","Ferrero","Lidl",1.99,450,"g","Süßigkeiten","Lidl Plus","nutella"],
+["Bayernkrone Butter","Bayernkrone","Lidl",.99,250,"g","Lebensmittel","","butter"],
+["Gustavo Gusto Pizza","Gustavo Gusto","Lidl",3.33,0,"g","Lebensmittel","","pizza"],
+["Gustavo Gusto Pizza","Gustavo Gusto","Lidl",2.99,0,"g","Lebensmittel","Lidl Plus","pizza"],
+["Volvic Naturelle","Volvic","Lidl",.79,1500,"ml","Getränke","Lidl Plus","volvic"],
+["Meßmer Weihnachtstee","Meßmer","Lidl",1.49,0,"g","Getränke","","tee"],
+["Arizona Iced Tea XXL","Arizona","Lidl",1.39,1750,"ml","Getränke","","arizona"],
+["Coca-Cola / Fanta / Sprite","Verschiedene","Lidl",1.19,1250,"ml","Getränke","","softdrink"],
+["Corona Extra","Corona","Lidl",5.49,0,"ml","Getränke","","corona"],
+["Funny-frisch Chipsfrisch XXL","Funny-frisch","Lidl",1.79,0,"g","Süßigkeiten","","chips"],
+["Jacobs Krönung","Jacobs","Aldi Süd",9.99,500,"g","Getränke","Dauerpreis","jacobs"],
+["Barissimo Unser Bester","Barissimo","Aldi Süd",5.99,500,"g","Getränke","Dauerpreis","barissimo"],
+["Nackensteak","Meine Metzgerei","Aldi Süd",3.79,500,"g","Fleisch","","nacken"],
+["Bauchscheiben","Meine Metzgerei","Aldi Süd",4.19,600,"g","Fleisch","","bauch"],
+["Puten-Schnitzel","Meine Metzgerei","Aldi Süd",5.49,400,"g","Fleisch","","pute"],
+["Müller Froop","Müller","Aldi Süd",.39,150,"g","Lebensmittel","","froop"],
+["Ferrero Milchschnitte","Ferrero","Aldi Süd",1.39,140,"g","Süßigkeiten","","milchschnitte"],
+["Schwartau Samt","Schwartau","Aldi Süd",1.99,270,"g","Lebensmittel","","samt"],
+["Dr. Oetker Löffelglück","Dr. Oetker","Aldi Süd",1.99,500,"g","Lebensmittel","","loeffel"],
+["Toblerone","Toblerone","Aldi Süd",1.49,100,"g","Süßigkeiten","","toblerone"]
+];
+
+const data=raw.map(r=>({
+name:r[0],brand:r[1],shop:r[2],
 price:r[3],amount:r[4],unit:r[5],
-coupon:r[6],group:r[7],date:r[8],note:r[9]
+category:r[6],coupon:r[7],id:r[8]
 }));
 
+const $=id=>document.getElementById(id);
 const euro=n=>n.toLocaleString("de-DE",{
 style:"currency",currency:"EUR"
 });
 
-const $=id=>document.getElementById(id);
-let selected=[];
+let cart={};
 try{
-selected=JSON.parse(localStorage.getItem("sparpilot-list")||"[]");
-if(!Array.isArray(selected))selected=[];
-}catch(e){selected=[];}
+cart=JSON.parse(localStorage.getItem("sparpilot-cart")||"{}");
+if(!cart||typeof cart!=="object"||Array.isArray(cart))
+cart={};
+}catch(e){cart={};}
 
 function save(){
-try{localStorage.setItem("sparpilot-list",JSON.stringify(selected))}
+try{localStorage.setItem("sparpilot-cart",JSON.stringify(cart))}
 catch(e){}
 }
 
-function groups(){
+function products(){
 const map=new Map();
 data.forEach(a=>{
-if(!map.has(a.group))map.set(a.group,[]);
-map.get(a.group).push(a);
+if(!map.has(a.id))map.set(a.id,[]);
+map.get(a.id).push(a);
 });
 return [...map.entries()].map(([id,offers])=>({
-id,offers,name:offers[0].name,
-min:Math.min(...offers.map(a=>a.price))
+id,name:offers[0].name,
+category:offers[0].category,offers
 }));
 }
 
-function basePrice(a){
-if(!a.amount)return "";
-return euro(a.price*1000/a.amount)+
-" / "+(a.unit==="g"?"kg":"l");
+function base(a){
+if(!a.amount)return null;
+return a.price*1000/a.amount;
 }
 
-function make(tag,cls,text){
-const el=document.createElement(tag);
-if(cls)el.className=cls;
-if(text!==undefined)el.textContent=text;
-return el;
+function el(tag,cls,value){
+const x=document.createElement(tag);
+if(cls)x.className=cls;
+if(value!==undefined)x.textContent=value;
+return x;
+}
+
+function add(parent,tag,cls,value){
+const x=el(tag,cls,value);
+parent.append(x);
+return x;
+}
+
+function button(label,fn){
+const b=el("button","",label);
+b.onclick=fn;
+return b;
+}
+
+function best(offers){
+return [...offers].sort((a,b)=>a.price-b.price)[0];
 }
 
 function render(){
-const term=$("search").value.toLocaleLowerCase("de");
+const q=$("search").value.toLocaleLowerCase("de");
+const category=$("category").value;
 const shop=$("shop").value;
 
-let items=groups().map(g=>({
-...g,
-visible:g.offers.filter(a=>!shop||a.shop===shop)
-})).filter(g=>g.visible.length&&
-(g.name+" "+g.offers[0].brand)
-.toLocaleLowerCase("de").includes(term));
+let items=products().map(p=>({
+...p,
+visible:p.offers.filter(a=>!shop||a.shop===shop)
+})).filter(p=>
+p.visible.length&&
+(!category||p.category===category)&&
+p.name.toLocaleLowerCase("de").includes(q)
+);
 
-items.forEach(g=>g.min=Math.min(...g.visible.map(a=>a.price)));
-items.sort((a,b)=>$("sort").value==="price"?
-a.min-b.min:a.name.localeCompare(b.name,"de"));
+items.sort((a,b)=>{
+const mode=$("sort").value;
+if(mode==="price")
+return best(a.visible).price-best(b.visible).price;
+if(mode==="base"){
+const av=Math.min(...a.visible.map(x=>base(x)??Infinity));
+const bv=Math.min(...b.visible.map(x=>base(x)??Infinity));
+return av-bv;
+}
+return a.name.localeCompare(b.name,"de");
+});
 
 $("counter").textContent=items.length+" Produkte gefunden";
 $("products").replaceChildren();
 
-items.forEach(g=>{
-const card=make("article","card");
-const head=make("div","row");
-const name=make("div","name",g.name);
-const add=make("button","",selected.includes(g.id)?"✓ Gemerkt":"+ Merken");
-add.onclick=()=>toggle(g.id);
-head.append(name,add);
-card.append(head);
+items.forEach(p=>{
+const card=el("div","card");
+const head=add(card,"div","row");
+add(head,"div","name",p.name);
+head.append(button(cart[p.id]?"✓ Gemerkt":"+ Merken",()=>{
+cart[p.id]=cart[p.id]?0:1;
+save();render();renderList();renderCompare();
+}));
 
-const offers=[...g.visible].sort((a,b)=>a.price-b.price);
+const offers=[...p.visible].sort((a,b)=>a.price-b.price);
 offers.forEach(a=>{
-const row=make("div","offer");
-const left=make("div");
-left.append(make("div","",a.shop));
-left.append(make("div","small",
-(a.amount?a.amount+" "+a.unit+" · ":"")+
-a.date+" · 2026"));
-
+const row=add(card,"div","offer row");
+const left=add(row,"div","");
+add(left,"div","",a.shop);
+if(a.amount)
+add(left,"div","small",a.amount+" "+a.unit);
 if(a.coupon)
-left.append(make("span","pill plus",a.coupon));
-
-if(a.note)
-left.append(make("div","small",a.note));
-
-const right=make("div");
+add(left,"span","tag coupon",a.coupon);
+const right=add(row,"div","");
 right.style.textAlign="right";
-right.append(make("div","price",euro(a.price)));
-
-if(basePrice(a))
-right.append(make("div","small",basePrice(a)));
-
-row.append(left,right);
-card.append(row);
+add(right,"div","price",euro(a.price));
+if(base(a)!==null)
+add(right,"div","small",
+euro(base(a))+" / "+(a.unit==="g"?"kg":"l"));
 });
 
 if(offers.length>1){
-const saving=Math.max(...offers.map(a=>a.price))-offers[0].price;
-if(saving>0){
-card.append(make("div","pill",
-"Preisunterschied: "+euro(saving)));
-}
+const diff=offers[offers.length-1].price-offers[0].price;
+add(card,"div","small",
+"Preisunterschied der Varianten: "+euro(diff));
 }
 $("products").append(card);
 });
 }
 
-function toggle(id){
-if(selected.includes(id))
-selected=selected.filter(x=>x!==id);
-else selected.push(id);
-save();render();renderList();
+function renderList(){
+const target=$("list");
+target.replaceChildren();
+const chosen=products().filter(p=>cart[p.id]>0);
+let sum=0;
+
+if(!chosen.length)
+add(target,"p","small","Noch keine Produkte vorgemerkt.");
+
+chosen.forEach(p=>{
+const a=best(p.offers);
+const qty=cart[p.id];
+sum+=a.price*qty;
+const card=add(target,"div","card");
+add(card,"div","name",p.name);
+add(card,"div","small",
+a.shop+" · "+euro(a.price)+" je Einheit");
+
+const row=add(card,"div","row");
+add(row,"span","","Menge:");
+const input=add(row,"input","qty");
+input.type="number";input.min="1";input.max="99";
+input.step="1";input.value=qty;
+input.onchange=()=>{
+const n=Number(input.value);
+cart[p.id]=Number.isInteger(n)?
+Math.min(99,Math.max(1,n)):1;
+save();renderList();renderCompare();
+};
+row.append(button("Entfernen",()=>{
+delete cart[p.id];
+save();render();renderList();renderCompare();
+}));
+add(card,"div","price",euro(a.price*qty));
+});
+
+const total=add(target,"div","card");
+add(total,"div","total","Demo-Gesamtsumme: "+euro(sum));
+add(total,"p","small",
+"Summe der jeweils günstigsten erfassten Varianten. "+
+"Keine aktuellen Preise; Couponvoraussetzungen beachten.");
 }
 
-function renderList(){
-const target=$("shoppingList");
+function renderCompare(){
+const target=$("comparison");
 target.replaceChildren();
-const all=groups().filter(g=>selected.includes(g.id));
+const chosen=products().filter(p=>cart[p.id]>0);
 
-if(!all.length){
-target.append(make("div","empty","Noch keine Produkte vorgemerkt."));
+if(!chosen.length){
+add(target,"p","small","Füge zuerst Produkte hinzu.");
 return;
 }
 
-all.forEach(g=>{
-const card=make("div","card row");
-const left=make("div");
-left.append(make("div","name",g.name));
-left.append(make("div","small",
-"Demo-Bestpreis: "+euro(g.min)));
-const remove=make("button","","Entfernen");
-remove.onclick=()=>toggle(g.id);
-card.append(left,remove);
-target.append(card);
+["Lidl","Aldi Süd"].forEach(shop=>{
+const card=add(target,"div","card");
+add(card,"h2","",shop);
+let sum=0,found=0;
+chosen.forEach(p=>{
+const offers=p.offers.filter(a=>a.shop===shop);
+const row=add(card,"div","offer row");
+add(row,"span","",p.name+" × "+cart[p.id]);
+if(offers.length){
+const a=best(offers);
+const cost=a.price*cart[p.id];
+sum+=cost;found++;
+add(row,"strong","",euro(cost));
+}else{
+add(row,"span","small","Nicht erfasst");
+}
+});
+add(card,"div","total",
+"Erfasste Teilmenge: "+euro(sum));
+add(card,"p","small",
+found+" von "+chosen.length+" Produkten abgedeckt");
 });
 
-const sum=all.reduce((n,g)=>n+g.min,0);
-const info=make("div","card");
-info.append(make("div","name",
-"Summe der niedrigsten Testpreise: "+euro(sum)));
-info.append(make("p","small",
-"Nur rechnerischer Vergleich historischer Preise. "+
-"Coupons, Filialen und Angebotsgültigkeit "+
-"werden noch nicht vollständig optimiert."));
-target.append(info);
+add(target,"p","warning",
+"Die Händlersummen sind nur vergleichbar, wenn "+
+"beide Händler dieselben Produkte vollständig abdecken. "+
+"Fehlende Angebote bedeuten nicht, dass der Händler "+
+"das Produkt nicht verkauft.");
 }
 
-function setTab(tab){
-$("offerView").hidden=tab!=="offers";
-$("listView").hidden=tab!=="list";
-$("tabOffers").classList.toggle("active",tab==="offers");
-$("tabList").classList.toggle("active",tab==="list");
-if(tab==="list")renderList();
+function tab(name){
+["angebote","liste","vergleich"].forEach((id,i)=>{
+$(id).classList.toggle("hidden",id!==name);
+$("b"+(i+1)).classList.toggle("active",id===name);
+});
+if(name==="liste")renderList();
+if(name==="vergleich")renderCompare();
 }
 
 render();
 renderList();
+renderCompare();
 </script>
 </body>
 </html>
