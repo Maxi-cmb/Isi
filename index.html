@@ -2,126 +2,648 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SparPilot – Preisvergleich</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f3f6f4;
-      margin: 0;
-      color: #20342b;
-    }
-    header {
-      background: #176345;
-      color: white;
-      padding: 24px;
-      text-align: center;
-    }
-    main {
-      max-width: 650px;
-      margin: auto;
-      padding: 16px;
-    }
-    input, select {
-      width: 100%;
-      padding: 14px;
-      margin-bottom: 12px;
-      border: 1px solid #ccc;
-      border-radius: 10px;
-      box-sizing: border-box;
-      font-size: 16px;
-    }
-    .card {
-      background: white;
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 6px #0001;
-    }
-    .price {
-      color: #176345;
-      font-size: 24px;
-      font-weight: bold;
-    }
-    .note {
-      font-size: 13px;
-      color: #666;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SparPilot – Dein Einkaufsvergleich</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f3f6f4;
+  color: #20352b;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #176345;
+  color: white;
+  padding: 24px 18px;
+}
+
+.container {
+  max-width: 760px;
+  margin: auto;
+  padding: 16px;
+}
+
+header .container { padding: 0; }
+
+h1 { margin: 0 0 6px; font-size: 28px; }
+header p { margin: 0; opacity: .9; }
+
+h2 { font-size: 18px; margin: 22px 0 12px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.stat {
+  background: white;
+  padding: 15px 8px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 23px;
+  color: #176345;
+}
+
+.stat span {
+  font-size: 12px;
+  color: #66776c;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  border: 1px solid #d1dcd4;
+  border-radius: 12px;
+  background: white;
+  margin-bottom: 10px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.card {
+  background: white;
+  padding: 17px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px #0000000a;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.product {
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.shop {
+  font-size: 13px;
+  color: #65756a;
+  margin-top: 5px;
+}
+
+.price {
+  font-size: 23px;
+  font-weight: bold;
+  color: #176345;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-block;
+  background: #e6f3eb;
+  color: #176345;
+  padding: 6px 9px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin: 10px 5px 0 0;
+}
+
+.plus {
+  background: #fff0cf;
+  color: #8c5700;
+}
+
+.warning {
+  background: #fff1dc;
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 15px;
+}
+
+.details {
+  font-size: 13px;
+  color: #66776c;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.compare {
+  border-top: 1px solid #e6ebe7;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.compare-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.best {
+  color: #176345;
+  font-weight: bold;
+}
+
+.muted { color: #718076; }
+
+.empty {
+  text-align: center;
+  padding: 35px 12px;
+  color: #718076;
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: #718076;
+  padding: 24px;
+}
+</style>
 </head>
+
 <body>
 
 <header>
-  <h1>🛒 SparPilot</h1>
-  <p>Dein smarter Einkaufsvergleich</p>
+  <div class="container">
+    <h1>🛒 SparPilot</h1>
+    <p>Dein smarter Einkaufsvergleich</p>
+  </div>
 </header>
 
-<main>
-  <input id="search" placeholder="Produkt suchen ...">
+<main class="container">
 
-  <select id="shop">
-    <option value="">Alle Händler</option>
-    <option value="Lidl">Lidl</option>
-    <option value="Aldi Süd">Aldi Süd</option>
-  </select>
+  <div class="warning">
+    <strong>Demo mit historischen Angeboten</strong>
+    <div>
+      Testdaten aus KW 48/2026.
+      Alle Aktionszeiträume sind abgelaufen.
+      Preise und Produktdetails sind noch
+      nicht vollständig verifiziert.
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="total">20</strong>
+      <span>Angebote</span>
+    </div>
+    <div class="stat">
+      <strong>2</strong>
+      <span>Händler</span>
+    </div>
+    <div class="stat">
+      <strong>0.2</strong>
+      <span>Version</span>
+    </div>
+  </div>
+
+  <h2>Produkte entdecken</h2>
+
+  <input
+    id="search"
+    type="search"
+    placeholder="Nutella, Butter, Pizza suchen ..."
+    aria-label="Produkte suchen"
+  >
+
+  <div class="filters">
+    <select id="shop" aria-label="Händler">
+      <option value="">Alle Händler</option>
+      <option value="Lidl">Lidl</option>
+      <option value="Aldi Süd">Aldi Süd</option>
+    </select>
+
+    <select id="sort" aria-label="Sortierung">
+      <option value="name">Produktname</option>
+      <option value="price">Preis aufsteigend</option>
+      <option value="shop">Nach Händler</option>
+    </select>
+  </div>
+
+  <p id="count" class="details"></p>
 
   <div id="results"></div>
+
 </main>
+
+<footer>
+  SparPilot MVP 0.2 · Historische Testangebote
+</footer>
 
 <script>
 const angebote = [
-  {name:"Nutella 450 g",shop:"Lidl",price:1.99,info:"Lidl Plus erforderlich"},
-  {name:"Nutella 450 g",shop:"Aldi Süd",price:1.99,info:"Testeintrag – bitte prüfen"},
-  {name:"Bayernkrone Butter 250 g",shop:"Lidl",price:0.99,info:"Ohne Coupon"},
-  {name:"Gustavo Gusto Pizza",shop:"Lidl",price:2.99,info:"Lidl Plus erforderlich"},
-  {name:"Volvic Naturelle 1,5 l",shop:"Lidl",price:0.79,info:"Lidl Plus erforderlich"},
-  {name:"Müller Froop 150 g",shop:"Aldi Süd",price:0.39,info:"Ohne Coupon"},
-  {name:"Toblerone 100 g",shop:"Aldi Süd",price:1.49,info:"Ohne Coupon"},
-  {name:"Jacobs Krönung 500 g",shop:"Aldi Süd",price:9.99,info:"Dauerpreis"}
+  {
+    name: "Nutella",
+    brand: "Ferrero",
+    shop: "Lidl",
+    price: 1.99,
+    amount: 450,
+    unit: "g",
+    condition: "Lidl Plus",
+    start: "2026-11-23",
+    end: "2026-11-25",
+    note: "Maximal 3 Stück",
+    group: "nutella450"
+  },
+  {
+    name: "Bayernkrone Butter",
+    brand: "Bayernkrone",
+    shop: "Lidl",
+    price: 0.99,
+    amount: 250,
+    unit: "g",
+    condition: "Ohne Coupon",
+    start: "2026-11-23",
+    end: "2026-11-28",
+    group: "butter"
+  },
+  {
+    name: "Gustavo Gusto Pizza",
+    brand: "Gustavo Gusto",
+    shop: "Lidl",
+    price: 3.33,
+    amount: null,
+    unit: "g",
+    condition: "Ohne Coupon",
+    start: "2026-11-23",
+    end: "2026-11-28",
+    note: "Je nach Sorte 410–475 g",
+    group: "gustavopizza"
+  },
+  {
+    name: "Gustavo Gusto Pizza",
+    brand: "Gustavo Gusto",
+    shop: "Lidl",
+    price: 2.99,
+    amount: null,
+    unit: "g",
+    condition: "Lidl Plus",
+    start: "2026-11-23",
+    end: "2026-11-28",
+    note: "Je nach Sorte 410–475 g",
+    group: "gustavopizza"
+  },
+  {
+    name: "Volvic Naturelle",
+    brand: "Volvic",
+    shop: "Lidl",
+    price: 0.79,
+    amount: 1500,
+    unit: "ml",
+    condition: "Lidl Plus",
+    start: "2026-11-23",
+    end: "2026-11-28",
+    note: "Zuzüglich Pfand",
+    group: "wasser"
+  },
+  {
+    name: "Meßmer Weihnachtstee",
+    brand: "Meßmer",
+    shop: "Lidl",
+    price: 1.49,
+    amount: null,
+    unit: "g",
+    condition: "Ohne Coupon",
+    start: "2026-11-23",
+    end: "2026-11-28",
+    note: "20 Teebeutel",
+    group: "tee"
+  },
+  {
+    name: "Arizona Iced Tea XXL",
+    brand: "Arizona",
+    shop: "Lidl",
+    price: 1.39,
+    amount: 1750,
+    unit: "ml",
+    condition: "Ohne Coupon",
+    start: "2026-11-23",
+    end: "2026-11-28",
+    group: "eistee"
+  },
+  {
+    name: "Coca-Cola / Fanta / Sprite",
+    brand: "Verschiedene",
+    shop: "Lidl",
+    price: 1.19,
+    amount: 1250,
+    unit: "ml",
+    condition: "Ohne Coupon",
+    start: "2026-11-23",
+    end: "2026-11-28",
+    note: "Zuzüglich Pfand",
+    group: "softdrink"
+  },
+  {
+    name: "Corona Extra",
+    brand: "Corona",
+    shop: "Lidl",
+    price: 5.49,
+    amount: null,
+    unit: "ml",
+    condition: "Ohne Coupon",
+    start: "2026-11-23",
+    end: "2026-11-28",
+    note: "6er-Pack, zuzüglich Pfand",
+    group: "bier"
+  },
+  {
+    name: "Funny-frisch Chipsfrisch XXL",
+    brand: "Funny-frisch",
+    shop: "Lidl",
+    price: 1.79,
+    amount: null,
+    unit: "g",
+    condition: "Ohne Coupon",
+    start: "2026-11-23",
+    end: "2026-11-28",
+    group: "chips"
+  },
+  {
+    name: "Jacobs Krönung",
+    brand: "Jacobs",
+    shop: "Aldi Süd",
+    price: 9.99,
+    amount: 500,
+    unit: "g",
+    condition: "Dauerpreis",
+    start: "2026-11-23",
+    end: "2026-11-28",
+    group: "kaffee"
+  },
+  {
+    name: "Barissimo Unser Bester",
+    brand: "Barissimo",
+    shop: "Aldi Süd",
+    price: 5.99,
+    amount: 500,
+    unit: "g",
+    condition: "Dauerpreis",
+    start: "2026-11-23",
+    end: "2026-11-28",
+    note: "2 × 250 g",
+    group: "kaffee"
+  },
+  {
+    name: "Nackensteak",
+    brand: "Meine Metzgerei",
+    shop: "Aldi Süd",
+    price: 3.79,
+    amount: 500,
+    unit: "g",
+    condition: "Ohne Coupon",
+    start: "2026-11-23",
+    end: "2026-11-28",
+    group: "nackensteak"
+  },
+  {
+    name: "Bauchscheiben",
+    brand: "Meine Metzgerei",
+    shop: "Aldi Süd",
+    price: 4.19,
+    amount: 600,
+    unit: "g",
+    condition: "Ohne Coupon",
+    start: "2026-11-23",
+    end: "2026-11-28",
+    group: "bauchscheiben"
+  },
+  {
+    name: "Puten-Schnitzel",
+    brand: "Meine Metzgerei",
+    shop: "Aldi Süd",
+    price: 5.49,
+    amount: 400,
+    unit: "g",
+    condition: "Ohne Coupon",
+    start: "2026-11-23",
+    end: "2026-11-28",
+    group: "putenschnitzel"
+  },
+  {
+    name: "Müller Froop",
+    brand: "Müller",
+    shop: "Aldi Süd",
+    price: 0.39,
+    amount: 150,
+    unit: "g",
+    condition: "Ohne Coupon",
+    start: "2026-11-27",
+    end: "2026-11-28",
+    group: "froop"
+  },
+  {
+    name: "Ferrero Milchschnitte",
+    brand: "Ferrero",
+    shop: "Aldi Süd",
+    price: 1.39,
+    amount: 140,
+    unit: "g",
+    condition: "Ohne Coupon",
+    start: "2026-11-27",
+    end: "2026-11-28",
+    note: "5 Stück",
+    group: "milchschnitte"
+  },
+  {
+    name: "Schwartau Samt",
+    brand: "Schwartau",
+    shop: "Aldi Süd",
+    price: 1.99,
+    amount: 270,
+    unit: "g",
+    condition: "Ohne Coupon",
+    start: "2026-11-27",
+    end: "2026-11-28",
+    group: "konfituere"
+  },
+  {
+    name: "Dr. Oetker Löffelglück",
+    brand: "Dr. Oetker",
+    shop: "Aldi Süd",
+    price: 1.99,
+    amount: 500,
+    unit: "g",
+    condition: "Ohne Coupon",
+    start: "2026-11-27",
+    end: "2026-11-28",
+    note: "4 × 125 g",
+    group: "dessert"
+  },
+  {
+    name: "Toblerone",
+    brand: "Toblerone",
+    shop: "Aldi Süd",
+    price: 1.49,
+    amount: 100,
+    unit: "g",
+    condition: "Ohne Coupon",
+    start: "2026-11-27",
+    end: "2026-11-28",
+    group: "toblerone"
+  }
 ];
 
 const search = document.getElementById("search");
 const shop = document.getElementById("shop");
+const sort = document.getElementById("sort");
 const results = document.getElementById("results");
+const count = document.getElementById("count");
+
+const euro = n =>
+  Number(n).toLocaleString("de-DE", {
+    style: "currency",
+    currency: "EUR"
+  });
+
+function grundpreis(a) {
+  if (!a.amount || !["g", "ml"].includes(a.unit))
+    return null;
+
+  const value = a.price * 1000 / a.amount;
+  const unit = a.unit === "g" ? "kg" : "l";
+
+  return euro(value) + " / " + unit;
+}
+
+function formatDate(date) {
+  return new Date(date + "T12:00:00")
+    .toLocaleDateString("de-DE");
+}
+
+function element(tag, className, value) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (value !== undefined) node.textContent = value;
+  return node;
+}
 
 function render() {
-  const term = search.value.toLowerCase();
-  const filtered = angebote.filter(a =>
-    a.name.toLowerCase().includes(term) &&
-    (!shop.value || a.shop === shop.value)
-  );
+  const term = search.value.toLocaleLowerCase("de").trim();
 
-  results.innerHTML = "";
+  const filtered = angebote.filter(a => {
+    const searchable = (a.name + " " + a.brand)
+      .toLocaleLowerCase("de");
+
+    return searchable.includes(term) &&
+      (!shop.value || a.shop === shop.value);
+  });
+
+  filtered.sort((a, b) => {
+    if (sort.value === "price") return a.price - b.price;
+    if (sort.value === "shop")
+      return a.shop.localeCompare(b.shop);
+    return a.name.localeCompare(b.name);
+  });
+
+  count.textContent = filtered.length + " Angebote gefunden";
+  results.replaceChildren();
+
+  if (!filtered.length) {
+    results.appendChild(element(
+      "div", "empty",
+      "Keine passenden Angebote gefunden."
+    ));
+    return;
+  }
 
   filtered.forEach(a => {
-    const card = document.createElement("div");
-    card.className = "card";
+    const card = element("article", "card");
+    const head = element("div", "card-head");
+    const left = element("div");
 
-    const title = document.createElement("h3");
-    title.textContent = a.name;
+    left.appendChild(element("div", "product", a.name));
+    left.appendChild(element(
+      "div", "shop",
+      a.shop + (a.amount ? " · " + a.amount + " " + a.unit : "")
+    ));
 
-    const merchant = document.createElement("p");
-    merchant.textContent = a.shop;
+    head.appendChild(left);
+    head.appendChild(element("div", "price", euro(a.price)));
+    card.appendChild(head);
 
-    const price = document.createElement("div");
-    price.className = "price";
-    price.textContent = a.price.toFixed(2).replace(".", ",") + " €";
+    card.appendChild(element(
+      "span",
+      "badge" + (a.condition === "Lidl Plus" ? " plus" : ""),
+      a.condition
+    ));
 
-    const info = document.createElement("p");
-    info.className = "note";
-    info.textContent = a.info;
+    const gp = grundpreis(a);
+    if (gp) {
+      card.appendChild(element("span", "badge", gp));
+    }
 
-    card.append(title, merchant, price, info);
+    const details = element("div", "details",
+      "Gültig: " + formatDate(a.start) +
+      " – " + formatDate(a.end) +
+      " · Abgelaufen"
+    );
+    card.appendChild(details);
+
+    if (a.note) {
+      card.appendChild(element("div", "details", a.note));
+    }
+
+    const alternatives = angebote.filter(b =>
+      b.group === a.group &&
+      b !== a &&
+      (
+        b.shop !== a.shop ||
+        b.condition !== a.condition
+      )
+    );
+
+    if (alternatives.length) {
+      const compare = element("div", "compare");
+      compare.appendChild(element(
+        "strong", "",
+        "Weitere Angebote zum Vergleich"
+      ));
+
+      alternatives.forEach(b => {
+        const row = element("div", "compare-row");
+        const label = element("span", "",
+          b.shop + " · " + b.name +
+          " · " + b.condition
+        );
+        const price = element(
+          "span",
+          b.price < a.price ? "best" : "",
+          euro(b.price)
+        );
+        row.append(label, price);
+        compare.appendChild(row);
+      });
+
+      card.appendChild(compare);
+    }
+
     results.appendChild(card);
   });
 }
 
 search.addEventListener("input", render);
 shop.addEventListener("change", render);
+sort.addEventListener("change", render);
+
 render();
 </script>
 
 </body>
 </html>
-
